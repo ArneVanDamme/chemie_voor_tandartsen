@@ -1,0 +1,363 @@
+\documentclass[fleqn,a4paper,12pt,twoside]{article}
+
+\usepackage[dutch]{babel}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{wrapfig}
+\usepackage[small,bf]{caption}
+\usepackage[dutch]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[version=4,arrows=pgf-filled]{mhchem}
+%\usepackage{hyperref}
+\usepackage{enumerate}
+\usepackage{tikz,pgfplots}
+\usepackage{makecell}
+\usetikzlibrary{through,calc,intersections}
+\usepgfplotslibrary{fillbetween}
+
+\setlength{\captionmargin}{1 cm}
+\renewcommand{\captionfont}{\linespread{1} \small}
+
+\usepackage{ntheorem}
+\usepackage{answers}
+\theoremstyle{break}
+\theoremheaderfont{\normalfont\bfseries}
+\theoremsymbol{}
+\theorembodyfont{\upshape}
+
+\usepackage{lscape}
+\usepackage[locale=FR]{siunitx}
+\usepackage[version=4,arrows=pgf-filled]{mhchem}
+\sisetup{locale = FR}
+
+\usepackage{chemfig}
+
+ 
+\newtheorem{oefening}{Oefening} 
+\newtheorem{soefening}{Samengestelde oefening}
+\newtheorem{vraag}[oefening] {Vraag}
+
+\Newassociation{opl}{Oplossing}{ans}
+%\Newassociation{numopl}{Oplossing}{numans}
+\newenvironment{numopl}[1]{\vspace{0.2cm} Oplossing: #1}{ }
+\newenvironment{leerplan}[1]{\vspace{0.2cm} Leerplan: #1}{ }
+
+\newcommand{\executeiffilenewer}[3]{%
+ \ifnum\pdfstrcmp{\pdffilemoddate{#1}}%
+ {\pdffilemoddate{#2}}>0%
+ {\immediate\write18{#3}}\fi%
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% PAKKETTEN VOOR CHEMIE EN BASIS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{lscape}
+\usepackage[locale=FR]{siunitx}
+	\sisetup{locale = FR}
+\usepackage[version=4,arrows=pgf-filled]{mhchem}
+	\mhchemoptions{layout=stacked}
+\usepackage{endiagram}
+	\usetikzlibrary{
+		arrows,
+	    decorations,
+	    fadings,
+	    backgrounds,
+	    fit,
+	    decorations.markings,
+	    trees,
+	    calc,
+	    positioning,
+	    patterns,
+	    patterns.meta
+	}
+	\tikzset{
+		%Define standard arrow tip
+		>=stealth',
+		%Define style for different line styles
+		help lines/.style={dashed, thick},
+		axis/.style={<->},
+		important line/.style={thick},
+		connection/.style={thick, dotted}
+	}
+\usepackage{pgfplots}
+	\usepgfplotslibrary{groupplots}
+	\pgfplotsset{height=5cm, width=7.5cm,compat=1.3}
+\usepackage{chemfig}
+	\setchemfig{
+		atom sep=2.5em,
+		double bond sep=3pt,
+	}
+	%\renewcommand*{\printatom}[1]{{\sffamily\cf{#1}}}
+\usepackage{enumitem}
+\usepackage{upgreek}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\ds}{\displaystyle}
+\newcommand{\ex}{\vec e_x}
+\newcommand{\ey}{\vec e_y}
+\newcommand{\ez}{\vec e_z}
+\newcommand{\cosec}{\mathrm{cosec}\,}
+
+\newcommand{\R}{\ensuremath{\mathbb{R}}}
+\newcommand{\C}{\ensuremath{\mathbb{C}}}
+\newcommand{\Q}{\ensuremath{\mathbb{Q}}}
+\newcommand{\Z}{\ensuremath{\mathbb{Z}}}
+\newcommand{\graf}{\mathrm{graf}\,}
+
+\newcommand{\be}{\begin{equation}}
+\newcommand{\ee}{\end{equation}}
+\newcommand{\ba}{\begin{array}}
+\newcommand{\ea}{\end{array}}
+\renewcommand{\labelenumi}{(\Alph{enumi})}
+\renewcommand{\labelenumii}{(\Alph{enumii})}
+
+
+
+\setlength{\textwidth}{18 cm}
+\setlength{\marginparwidth}{0 cm}
+\setlength{\hoffset}{-1 cm}
+\setlength{\voffset}{-2 cm}
+\setlength{\oddsidemargin}{0cm}
+\setlength{\evensidemargin}{0cm}
+\setlength{\textheight}{24 cm}
+\setlength{\parindent}{0cm}
+
+
+\pagestyle{fancy}
+\setlength{\headheight}{2cm}
+\rhead{\footnotesize\sc{IJkingstoets juli 2025 - p. \thepage} }
+%\newline voorlopige versie \today
+%\hfill \includegraphics[width=2cm]{logo_ijkingstoets.jpg}}
+\fancyfoot{}
+
+% \newwrite\idfile
+% \immediate\openout\idfile=2025_AlgWisk_IDreeks1.tex
+% \newwrite\classfile
+% \immediate\openout\classfile=2025_AlgWisk_CLASSreeks1.tex
+% \newwrite\catfile
+% \immediate\openout\catfile=2025_AlgWisk_CATEGORIENreeks1.tex
+
+\begin{document}
+
+% \Opensolutionfile{ans}[ans1]
+% \Opensolutionfile{numans}[2023_AlgWisk_SLEUTELreeks1]
+
+% \newcommand{\bron}[1]{}
+% \newcommand{\id}[1]{\begin{scriptsize} id: \emph{#1} \end{scriptsize}}  
+% %\newcommand{\id}[1]{\immediate\write\idfile{#1}} 
+% \newcommand{\cat}[1]{\immediate\write\catfile{#1}}  
+% \newcommand{\class}[1]{\immediate\write\classfile{#1}} 
+% \newcommand{\info}[1]{}  
+% \newcommand{\juist}[1]{}  
+% \newcommand{\blanco}[1]{}  
+% %\newcommand{\ul}[1]{}
+% \newcommand{\opm}[1]{} 
+% \newcommand{\tijd}[1]{}
+
+\thispagestyle{empty}
+
+\vspace{5cm}
+\begin{center}
+\includegraphics[width=4cm]{logo_ijkingstoets2025.png}
+\vspace{3cm}
+
+\Huge{IJkingstoets juli 2025}
+
+\vspace{1cm}
+
+\Huge{Logopedische en audiologische wetenschappen}
+
+\vspace{1cm}
+
+
+\vspace{3cm}
+
+\Huge{Nummer vragenreeks: 1}
+
+\end{center}
+\setcounter{page}{0}
+\mbox{}
+
+\pagebreak
+
+\fbox{\begin{minipage}{\linewidth}
+    Deze toets bestaat uit \textbf{40 meerkeuzevragen} met steeds vier antwoordopties waarvan je er \textbf{één moet kiezen}. Er is geen mogelijkheid om een vraag blanco te laten. Laat je toch een vraag blanco door geen bolletje te kleuren, dan wordt je antwoord fout gerekend.\\
+    Om deze toets op te lossen krijg je maximaal \textbf{vier uur}. Je kan gebruik maken van het bijgevoegde \textbf{formuleverzameling}. Alle andere hulpmiddelen (boeken, rekentoestel, gsm, passer, geodriehoek, etc...) zijn niet toegelaten.\\
+    Als resultaat krijg je een score op 20 voor zowel \textbf{het geheel van de toets} als voor de onderdelen apart. Je totale score moet minstens 10/20 zijn om te slagen. De scores worden berekend met de methode van hogere cesuur, dat wil zeggen dat je \textbf{minstens 25 van de 40 vragen juist moet beantwoorden} om te slagen. Volledige omrekeningstabellen kan je op dit blad terugvinden.\\
+    \begin{center} Succes! \end{center}
+\end{minipage}}
+
+\vspace{1.5cm}
+
+
+Je scores worden berekend met de methode van de hogere cesuur. De volgende tabellen geven het verband tussen het aantal juiste antwoorden en je scores.
+
+\vspace{1.5cm}
+
+\begin{tabular}{ccccc}
+    \hspace{1.5cm} &
+% \rowcolors{2}{gray!25}{white}
+\begin{tabular}{|c|c|}
+    
+    \hline
+    % \rowcolor{gray!35}
+    \textbf{\thead{Totaal aantal \\ correcte \\ antwoorden}} & \textbf{\thead{Totaalscore \\ op 20}}\\
+     %\textbf{totaal aantal correcte antwoorden} & \textbf{totaalscore op 20} \\
+    \hline
+    0 & 0 \\
+    1 & 0 \\
+    2 & 0 \\
+    3 & 0 \\
+    4 & 0 \\
+    5 & 0 \\
+    6 & 0 \\
+    7 & 0 \\
+    8 & 0 \\
+    9 & 0 \\
+    10 & 0 \\
+    11& 1 \\
+    12 & 1 \\
+    13 & 2 \\
+    14 & 3 \\
+    15 & 3 \\
+    16 & 4 \\
+    17 & 5 \\
+    18 & 5 \\
+    19 & 6 \\
+    20 & 7 \\
+    \hline
+    
+\end{tabular}
+&
+\hspace{30mm}
+% \rowcolors{2}{gray!25}{white}
+&
+\begin{tabular}{|c|c|}
+    
+    \hline
+    % \rowcolor{gray!35}
+    \textbf{\thead{Totaal aantal \\ correcte \\ antwoorden}} & \textbf{\thead{Totaalscore \\ op 20}}\\
+    \hline
+    20 & 7 \\
+    21 & 7 \\
+    22 & 8 \\
+    23 & 9 \\
+    24 & 9 \\
+    25 & 10 \\
+    26 & 11 \\
+    27 & 11 \\
+    28 & 12 \\
+    29 & 13 \\
+    30 & 13 \\
+    31 & 14 \\
+    32 & 15 \\
+    33 & 15 \\
+    34 & 16 \\
+    35 & 17 \\
+    36 & 17 \\
+    37 & 18 \\
+    38 & 19 \\
+    39 & 19 \\
+    40 & 20 \\
+    \hline
+    
+\end{tabular}
+&
+\hspace{1.50cm} \\
+\end{tabular}
+\newpage
+Deze toets bestaat uit $40$ vragen. Ga na of de bundel volledig is voor je
+start met het oplossen van de vragen. Achteraan vind je een formularium
+en periodiek systeem van de elementen.
+
+\section*{Deel 1. Basiskennis wiskunde}
+
+
+%\Large \fbox{JULI}
+%Voeg hier alle aparte vraagbestanden toe
+
+% \input{JUL2025basis1}
+% \input{JUL2025basis3}
+% \input{JUL2025basis4}
+% \input{JUL2025basis6}
+% \input{JUL2025basis10}
+% \input{JUL2025basis5}
+% \input{JUL2025basis7}
+% \input{JUL2025basis11}
+% \input{JUL2025basis12}
+% \input{JUL2025basis13}
+
+
+\newpage
+
+
+
+\section*{Deel 2. Standaardvragen wiskunde}
+
+% \input{JUL2025CAWIS1}
+% \input{JUL2025CAWIS3}
+% \input{JUL2025CAWIS6}
+% \input{JUL2025CAWIS8}
+% \input{JUL2025CAWIS9}
+% \input{JUL2025CAWIS13}
+% \input{JUL2025CAWIS16}
+% \input{JUL2025CAWIS17}
+% \input{JUL2025CAWIS19}
+% \input{JUL2025CAWIS20}
+
+\newpage
+text
+\newpage
+text
+\newpage
+text
+\newpage
+text
+\newpage
+text
+
+
+\section*{Deel 3. Taalvragen}
+
+
+\input{taalvragen/taalvragen_2025.tex}
+
+
+
+\newpage
+
+\section*{Deel 4. Contextvragen}
+
+\newpage
+.
+\newpage
+.
+\newpage
+.
+\newpage
+.
+\newpage
+.
+\newpage
+.
+\newpage
+.
+\newpage
+.
+\newpage
+.
+\newpage
+.
+\newpage
+
+
+% \Closesolutionfile{numans}
+% \immediate\closeout\idfile
+
+\end{document}
