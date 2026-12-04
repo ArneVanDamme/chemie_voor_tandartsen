@@ -1,0 +1,405 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[dutch]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{angles,quotes,calc}
+
+\begin{document}
+
+\title{Oefeningen Vectoren}
+\date{}
+\maketitle
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Gegeven:
+
+\[
+\|\vec a\| = 3,
+\qquad
+\|\vec b\| = 1,
+\qquad
+\|\vec c\| = 4.
+\]
+
+\[
+\vec d=\vec a+\vec b+\vec c.
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=0.8]
+
+% assen
+\draw[gray!50] (-2,0) -- (5,0);
+\draw[gray!50] (0,-2) -- (0,4);
+
+% vector a
+\draw[->,thick] (0,0) -- (0,3)
+    node[midway,right] {$\vec a$};
+
+% vector b
+\draw[->,thick] (0,0) -- (0,-1)
+    node[midway,right] {$\vec b$};
+
+% vector c
+\draw[->,thick] (0,0) -- (4,0)
+    node[midway,below] {$\vec c$};
+
+% vector d = a+b+c = (4,2)
+\draw[->,thick] (0,0) -- (4,2)
+    node[above] {$\vec d$};
+
+\end{tikzpicture}
+\end{center}
+    
+Wat is de lengte van $\vec d$?
+
+\vspace{3mm}
+
+\begin{enumerate}
+    \item[A.] $2\sqrt5$ (correct)
+    \item[B.] $4\sqrt2$ (twee verticale componenten optellen: $3+1=4$, dan $4^2+4^2=32$, wortel nemen)
+    \item[C.] $8$ (alles optellen: $1+3+4=8$)
+    \item[D.] $6$ ($3-1+4=6$)
+\end{enumerate}
+
+\vspace{3mm}
+
+% \begin{leerplan}
+% U 
+% \end{leerplan}
+% \cat{06.04.24}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+Een vector $\vec q$ wordt vermenigvuldigd met $-2$.
+
+Wat kunnen we zeggen over de lengte van de nieuwe vector?
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=0.9]
+
+\draw[->] (-2,0) -- (3,0);
+\draw[->] (0,-2) -- (0,3);
+
+\draw[->,thick] (0,0) -- (2.5,2)
+    node[above] {$\vec q$};
+
+\end{tikzpicture}
+\end{center}
+
+\vspace{3mm}
+
+\begin{enumerate}
+    \item[A.] langer (correct)
+    \item[B.] korter
+    \item[C.] even lang
+    \item[D.] onbepaald
+\end{enumerate}
+
+\vspace{3mm}
+
+% \begin{leerplan}
+% U 
+% \end{leerplan}
+% \cat{06.04.24}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Gegeven:
+
+\[
+\vec a =
+\begin{pmatrix}
+6\\
+12
+\end{pmatrix},
+\qquad
+\vec b =
+\begin{pmatrix}
+2\\
+\ell
+\end{pmatrix}.
+\]
+
+Voor welke waarde van $\ell$ hebben $\vec a$ en $\vec b$ dezelfde richting?
+
+\vspace{3mm}
+
+\begin{enumerate}
+    \item[A.] $4$ (correct)
+    \item[B.] $8$ (6-4=2, dus 12-4=8)
+    \item[C.] $-4$ (omgekeerde)
+    \item[D.] $-8$
+\end{enumerate}
+
+\vspace{3mm}
+
+% \begin{leerplan}
+% U 
+% \end{leerplan}
+% \cat{06.04.24}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Gegeven:
+
+\[
+\vec a =
+\begin{pmatrix}
+4\\
+6
+\end{pmatrix},
+\qquad
+\vec b =
+\begin{pmatrix}
+x\\
+0
+\end{pmatrix}.
+\]
+
+Voor welke waarde van $x$ geldt
+
+\[
+\|\vec a\|=\|\vec b\|?
+\]
+
+\vspace{3mm}
+
+\begin{enumerate}
+    \item[A.] $2\sqrt{13}$
+    \item[B.] $10$
+    \item[C.] $52$
+    \item[D.] $3\sqrt5$
+\end{enumerate}
+
+\vspace{3mm}
+
+% \begin{leerplan}
+% U 
+% \end{leerplan}
+% \cat{06.04.24}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Gegeven onderstaande figuur.
+
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+    % Punten
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (4.8,1.4);
+    \coordinate (C) at (2.2,4.0);
+
+    % Verlengde rechten
+    \draw[thick] (-0.8,-0.25) -- (6,1.8);
+    \draw[thick] (-0.2,-0.4) -- (3.8,6);
+    \draw[thick] (1.0,5.0) -- (6.2,0.2);
+
+    % Lengtes
+    \node[left] at ($(A)!0.5!(C)$) {$b=3$};
+    \node[above right] at ($(C)!0.55!(B)$) {$a=3\sqrt{2}$};
+
+    % Buitenhoek alpha
+    \draw (A) ++(20:0.65)
+        arc[start angle=20,end angle=55,radius=0.65];
+    \node at (-0.35,0.45) {$\alpha=45^\circ$};
+
+    % Buitenhoek beta
+    \draw (B) ++(-45:0.65)
+        arc[start angle=-45,end angle=16.3,radius=0.65];
+    \node[right] at (5.45,1.15) {$\beta$};
+\end{tikzpicture}
+\end{center}
+
+
+
+Hoe groot is de hoek \(\beta\)?
+
+\vspace{3mm}
+
+\begin{enumerate}
+    \item[A.] $30^\circ$ (correct)
+    \item[B.] $45^\circ$
+    \item[C.] $60^\circ$
+    \item[D.] $90^\circ$
+\end{enumerate}
+
+\vspace{3mm}
+
+% \begin{leerplan}
+% U
+% \end{leerplan}
+% \cat{06.04.17}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Gegeven onderstaande tekening van een huis. De linkerkant van het dak is $4$ meter lang en de rechterkant van het dak is $2$ meter lang. De nok van het dak maakt een hoek van $30^\circ$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+    % Huis
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (5,0);
+    \coordinate (C) at (5,4);
+    \coordinate (D) at (0,4);
+    \coordinate (E) at (3.8,6);
+
+    \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+
+    % Dak
+    \draw[thick] (D) -- (E) -- (C);
+
+    % Schoorsteen: beide onderpunten op linker dakhelling
+    \coordinate (F) at (2.8,5.4737);
+    \coordinate (G) at (3.1,5.6316);
+
+    \draw[thick] (F) -- (2.8,6.15)
+        -- (3.1,6.15) -- (G);
+
+    % Labels
+    \node at (2.5,4.3) {$a$};
+    \node[left] at (2.5,5.0) {$l$};
+    \node[right] at (4.5,5.0) {$r$};
+
+    % Hoek alpha
+    \draw (3.8,6) ++(213:0.55) 
+        arc[start angle=200,end angle=300,radius=0.55];
+    \node at (3.5,5) {$\alpha$};
+\end{tikzpicture}
+\end{center}
+
+Hoe breed (\(a\)) is het huis?
+
+\vspace{3mm}
+
+\begin{enumerate}
+    \item[A.] $4$ meter (correct)
+    \item[B.] $5$ meter
+    \item[C.] $8$ meter
+    \item[D.] $16$ meter
+\end{enumerate}
+
+\vspace{3mm}
+
+% \begin{leerplan}
+% U
+% \end{leerplan}
+% \cat{06.04.17}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Gegeven onderstaande figuur. Wat is de omtrek van de driehoek als we de volgende gegevens hebben:
+
+\[
+a = 6 \qquad c = 8 \qquad cos(\beta) = \frac{19}{48}
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+    % Vertices
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (5,0);
+    \coordinate (C) at (3,3.5);
+
+    % Triangle
+    \draw[thick] (A) -- (B) -- (C) -- cycle;
+
+    % Side labels
+    \node[below] at ($(A)!0.5!(B)$) {$c$};
+    \node[right] at ($(B)!0.5!(C)$) {$a$};
+    \node[left] at ($(C)!0.5!(A)$) {$b$};
+
+    % Angle labels
+    % \node at (0.55,0.35) {$\alpha$};
+    \node at (4.45,0.35) {$\beta$};
+    % \node at (3,3.0) {$\gamma$};
+\end{tikzpicture}
+\end{center}
+
+\vspace{3mm}
+
+\begin{enumerate}
+    \item[A.] $23$ (correct)
+    \item[B.] $24$ (pythagoras ipv cosinusregel)
+    \item[C.] $9$  (enkel b, zonder volledige omtrek)
+    \item[D.] $20$ 
+\end{enumerate}
+
+\vspace{3mm}
+
+% \begin{leerplan}
+% U
+% \end{leerplan}
+% \cat{06.04.17}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Gegeven onderstaande figuur. De straal van de cirkel is $1$ en de hoek $\alpha$ is $\frac{\pi}{4}$. Het lijnstuk $l$ heeft een lengte van $\sqrt{2}$. Hoe groot is de hoek $\beta$?
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+    % Assen
+    \draw[->] (-2,0) -- (3,0);
+    \draw[->] (0,-2) -- (0,3);
+
+    % Cirkel
+    \draw[thick] (0,0) circle (1);
+
+    % Hoek alpha
+    \def\ang{40}
+
+    % Punten
+    \coordinate (O) at (0,0);
+    \coordinate (A) at ({cos(\ang)},{sin(\ang)});
+    \coordinate (P) at (2.2,1.9);
+
+    % Stralen en koorde
+    \draw[thick] (O) -- (P);
+    \draw[thick] (1,0) -- (P);
+
+    % Labels
+    \node[below right] at (1,0) {$1$};
+    \node[below right] at ($(1,0)!0.55!(P)$) {$l$};
+
+    % Hoek alpha
+    \draw (O) ++(0:0.55)
+        arc[start angle=0,end angle=\ang,radius=0.55];
+    \node at (0.8,0.25) {$\alpha$};
+
+    % Hoek beta bij P
+    \draw (P) ++(220:0.4)
+        arc[start angle=220,end angle=240,radius=0.4];
+    \node at (1.4,1) {$\beta$};
+\end{tikzpicture}
+\end{center}
+
+\vspace{3mm}
+
+\begin{enumerate}
+    \item[A.] $30^\circ$ (correct)
+    \item[B.] $45^\circ$
+    \item[C.] $60^\circ$
+    \item[D.] $90^\circ$
+\end{enumerate}
+
+\vspace{3mm}
+
+% \begin{leerplan}
+% U
+% \end{leerplan}
+% \cat{06.04.17}
+
+
+\end{document}
